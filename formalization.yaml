@@ -1,0 +1,17 @@
+schema_version: "1.0"
+title: "Erdős Problem #142 — All-Order Gowers Separation, Exact UT_{s+1}(Z) Nilpotency, Zero-Complex Quadratic Equidistribution, and Pure-Kernel Extremals (c_2(Z/7Z)=22, F_21, Paley 269..317, Cubic Sárközy, C_31..C_45)"
+author: "Alexander Stephen Donahue"
+orcid: "0009-0006-8168-9648"
+affiliation: "Independent Researcher, Spokane, WA, USA"
+lean_toolchain: "leanprover/lean4:v4.36.0"
+zero_mathlib: true
+root_module: "AllOrderFrontier"
+axiom_audit_file: "VerifyAxioms.lean"
+challenge_file: "Challenge.lean"
+solution_file: "Solution.lean"
+allowed_axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+status: "machine_checked_zero_sorry"
+open_problem_disclosure: "Does NOT solve the open $10,000 Erdős Problem #142, unconditional asymptotic integer r_3(N)/r_4(N)/r_k(N), or asymptotic S1–S5; proves unconditional all-order algebraic/analytic foundations across Phases P3–P6 and exact pure-kernel finite extremals across Phase P0."

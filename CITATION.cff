@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "Erdős Problem #142 — All-Order Gowers Separation, Exact UT_{s+1}(Z) Nilpotency, Zero-Complex Quadratic Equidistribution, and Pure-Kernel Extremals"
+message: "If you use this Lean 4 formalization, oracle suite, or white paper, please cite it using these metadata."
+type: software
+authors:
+  - family-names: Donahue
+    given-names: Alexander Stephen
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, Washington, USA"
+    email: "0_0@0thernes.art"
+    website: "https://0thernes.art"
+repository-code: "https://github.com/0thernes/erdos-142-all-order-gowers-nilpotent-extremals"
+version: "1.0.0"
+date-released: "2026-12-22"
+license: Apache-2.0
+keywords:
+  - "Erdos Problem 142"
+  - "Gowers uniformity norms"
+  - "Unitriangular nilpotent groups"
+  - "Quadratic factor equidistribution"
+  - "2D corners"
+  - "Non-abelian arithmetic progressions"
+  - "Shannon capacity"
+  - "Lean 4"
+  - "Formal verification"

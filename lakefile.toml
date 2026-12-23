@@ -1,0 +1,19 @@
+name = "erdos-142-all-order-gowers-nilpotent-extremals"
+version = "1.0.0"
+defaultTargets = ["AllOrderFrontier", "Challenge", "Solution", "VerifyAxioms"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "AllOrderFrontier"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "VerifyAxioms"

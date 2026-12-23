@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "campaign": "erdos-142-all-order-gowers-nilpotent-extremals",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "forbid_sorry": true,
+  "forbid_native_decide": true,
+  "zero_mathlib": true,
+  "required_declarations": [
+    "PalomarAllOrder.solution_p3_allk_nowrap_and_freiman",
+    "PalomarAllOrder.solution_p3_alloddprime_u3_integration",
+    "PalomarAllOrder.solution_p4_greentao_and_rank_reg",
+    "PalomarAllOrder.solution_p4_alls_ut_exact_class",
+    "PalomarAllOrder.solution_p5_allorder_gowers_sep",
+    "PalomarAllOrder.solution_p5_freiman_pet_behrend",
+    "PalomarAllOrder.solution_p6_gowers_dual_os",
+    "PalomarAllOrder.solution_p0_corners_z7_22",
+    "PalomarAllOrder.solution_p0_paley_and_cubic",
+    "PalomarAllOrder.solution_p0_nonabelian_shannon_sat"
+  ]
+}

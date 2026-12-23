@@ -1,0 +1,359 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!55!black,urlcolor=blue!55!black]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\_\do\-\do\:\do\.\/}
+\raggedbottom
+\emergencystretch=2em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\UT}{\mathrm{UT}}
+\newcommand{\code}[1]{{\small\texttt{\nolinkurl{#1}}}}
+
+\title[All-Order Gowers Separation, \texorpdfstring{$\UT_{s+1}(\Z)$}{UT(s+1,Z)} Nilpotency, and Extremals]{%
+All-Order Gowers Separation, Exact $\UT_{s+1}(\Z)$ Nilpotency,\\
+Zero-Complex Quadratic Equidistribution, and Pure-Kernel Extremals\\
+for the Erd\H{o}s Problem \#142 Battlespace}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}.
+Repository: \href{https://github.com/0thernes/erdos-142-all-order-gowers-nilpotent-extremals}{github.com/0thernes/erdos-142-all-order-gowers-nilpotent-extremals} (v1.0.0).
+\emph{Epistemic \& AI Disclosure:} Unrefereed independent research produced with AI-assisted formalization and proof engineering under human direction. All formal claims are machine-checked in standalone zero-Mathlib Lean~4.36.0 (\code{leanchecker --fresh} exit~0). Erd\H{o}s Problem \#142 (\$10{,}000) remains open.}
+
+\subjclass[2020]{Primary 11B25, 11B30; Secondary 05D10, 20F18, 68V20}
+\keywords{Erd\H{o}s Problem \#142, Gowers uniformity norms, unitriangular nilpotent groups, quadratic factor equidistribution, two-dimensional corners, non-abelian arithmetic progressions, cubic S\'ark\"ozy sets, Shannon capacity, Lean~4 formal verification}
+
+\begin{document}
+
+\begin{abstract}
+We present \code{AllOrderFrontier}, a standalone zero-Mathlib Lean~4.36.0 formalization library (6 core modules, 10 Lean files, 68 axiom-audited crown declarations, zero \code{sorry}, zero \code{admit}, zero \code{native\_decide}, and independent \code{leanchecker --fresh} exit~0) paired with an AST-audited zero-float exact-integer Python~3 oracle advancing Phases~P0 and P3--P6 of the Erd\H{o}s Problem~\#142 research program.
+On the unconditional structural side, we prove:
+(i)~discrete Bourgain Bohr regularity, the universal all-$k$ no-wrap $k$-AP transfer at modulus $P \ge 2N-1$ contrasted with the sharp Freiman $k$-sumset isomorphism threshold $P \ge k(N-1)+1$, and all-odd-prime $U^3$ cocycle symmetry and exact quadratic integration;
+(ii)~zero-complex exact-integer Green--Tao single- and multi-quadratic factor equidistribution, the Kazhdan--Ziegler cubic-bias-to-derivative identity, linear-cost rank regularization ($\le d_1 + 2 d_2 R$), an adversarial refutation of vacuous unit-density steps, and a non-vacuous \code{REDUCTION\_ONLY} M03 halting bridge;
+(iii)~exact $s$-step nilpotency of the integer unitriangular group $\UT_{s+1}(\Z)$ for \emph{every} $s \ge 1$ paired with an explicit $(s-1)$-fold transvection commutator witness $E_{0,s} \neq I$;
+(iv)~strict all-order Gowers separation $\|\phi_s\|_{U^s} < \|\phi_s\|_{U^{s+1}} = 1$ on $\F_2^s$ for \emph{every} $s \ge 1$ simultaneously via finite pigeonhole linear dependence, alongside all-dimension $d \ge 1$ corner-to-$(d+1)$-AP projection, Freiman's exact biconditional $|A+A| = 2|A|-1 \iff A$ is an arithmetic progression, well-founded termination of Bergelson--Leibman PET induction, the all-$p \ge 2$ separable-norm $dM^2$ Behrend curvature lock, the Kelley--Meka log-loss accounting law $\theta_3 = 1/(a+b)$, and a Frontier Dossier Portal~I definability separation; and
+(v)~all-order Gowers dual pairing $\langle f, \mathcal{D}_s f \rangle = U_s^{2^s}(f)$, division-free integer Pythagorean orthogonal projection, and Koopman--von Neumann energy-increment halting.
+On the pure-kernel extremal side (\code{decide +kernel} backed by proved-sound branch-and-bound engines), we certify:
+(a)~exact 2D corners $c_2(\Z/7\Z) = 22$ via an explicit maximal 22-point witness and affine-orbit reduction to 5 canonical row-0 representatives;
+(b)~6 new Paley--S\'ark\"ozy primes $269 \to 8$, $277 \to 8$, $281 \to 7$, $293 \to 8$, $313 \to 8$, $317 \to 9$ (extending the consecutive machine-checked table to all 31 primes $p \equiv 1 \pmod 4 \le 317$);
+(c)~an unconditional proof via zero-Mathlib Fermat's Little Theorem that $r_{\mathrm{cube}}(\Z/p\Z) = 1$ for every prime $p \equiv 2 \pmod 3$, together with all 9 exact primes $p \equiv 1 \pmod 3 \le 73$;
+(d)~8 new non-abelian groups $(r_3^{\mathrm{prog}}, r_3^{\mathrm{eq}})$, completing order~12 ($D_{12}(8,3)$, $\mathrm{Dic}_3(4,3)$), order~14 ($D_{14}(6,4)$), order~16 ($D_{16}(8,3)$, $Q_{16}(6,3)$, $\mathrm{SD}_{16}(6,3)$, $M_{16}(8,4)$), and the smallest odd-order non-abelian group $F_{21} = C_7 \rtimes C_3$ with $(7,7)$;
+(e)~6 new $D=8$ odd-cycle Shannon capacity lower bounds for $C_{31}, C_{35}, C_{39}, C_{41}, C_{43}, C_{45}$ (including $\Theta(C_{41}) \ge 20.3613904960$ and $\Theta(C_{45}) \ge 22.3569036480$); and
+(f)~exact progression saturation $s_3(13) = \dots = s_3(16) = 4$, the sharp threshold jump $s_3(17) = 5$, and $s_4(13) = s_4(14) = s_4(15) = 7$.
+Erd\H{o}s Problem~\#142 and all unconditional asymptotic upper bounds for integer $r_k(N)$ remain open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Honest Epistemic Scope}
+
+Erd\H{o}s Problem~\#142 asks for an asymptotic formula for $r_k(N)$, the maximum cardinality of a subset of $\{1,\dots,N\}$ containing no non-trivial $k$-term arithmetic progression. Despite historic advances---including Behrend's lower bound~\cite{behrend1946}, Gowers's uniformity-norm framework~\cite{gowers2001}, Green--Tao's polylogarithmic bound for $r_4(N)$~\cite{greentao2017r4}, Kelley--Meka's quasipolynomial breakthrough for $r_3(N)$~\cite{kelleymeka2023}, and Leng--Sah--Sawhney's bound for $r_k(N)$~\cite{lengsahsahwney2024}---the asymptotic problem remains wide open even for $k = 3$.
+
+This paper documents the standalone zero-Mathlib Lean~4.36.0 library \code{AllOrderFrontier}, attacking six distinct bottlenecks across Phases~P0 and P3--P6 of our broader Erd\H{o}s~\#142 research architecture:
+\begin{enumerate}
+\item \textbf{Phase P3 (Bohr Regularity, Modular Transfer, and All-Odd-Prime $U^3$ Integration):} Eliminating finite-modulus restrictions and separating the universal no-wrap $k$-AP threshold $P \ge 2N - 1$ from the sharp Freiman $k$-sumset threshold $P \ge k(N-1)+1$.
+\item \textbf{Phase P4-M03 (Zero-Complex Quadratic Equidistribution and Cubic Bias):} Formalizing Green--Tao single- and multi-quadratic equidistribution and the Kazhdan--Ziegler cubic-bias-to-derivative identity purely over exact integers, with zero complex numbers or real-analysis imports.
+\item \textbf{Phase P4-M04 (Bracket Carry Geometry and All-$s$ Exact Nilpotency of $\UT_{s+1}(\Z)$):} Upgrading fixed-step nilpotent verifications ($s = 2, 3$) to an unconditional all-$s \ge 1$ exact nilpotency-class theorem for $\UT_{s+1}(\Z)$.
+\item \textbf{Phase P5 (Singularities S1--S5):} Proving strict Gowers separation $U^s < U^{s+1} = 1$ for \emph{all} $s \ge 1$ simultaneously, all-dimension corner projection, Freiman's exact $2|A|-1$ theorem, well-founded PET induction termination, the all-$p \ge 2$ separable-norm $dM^2$ Behrend lock, the Kelley--Meka log-loss accounting law, and the Portal~I definability separation.
+\item \textbf{Phase P6 (Higher-Order Duality and Anti-Uniformity OS):} Constructing the canonical all-order Gowers dual function $\mathcal{D}_s f$, exact division-free integer Pythagorean orthogonal projection, and Koopman--von Neumann energy-increment halting.
+\item \textbf{Phase P0 (Pure-Kernel Extremal Records):} Proving exact $c_2(\Z/7\Z) = 22$, 6 new Paley--S\'ark\"ozy primes ($269\dots 317$), the infinite family $r_{\mathrm{cube}}(\Z/p\Z) = 1$ for all $p \equiv 2 \pmod 3$ plus all 9 primes $p \equiv 1 \pmod 3 \le 73$, 8 new non-abelian groups including $F_{21} = C_7 \rtimes C_3$, 6 new $D=8$ odd-cycle Shannon capacity bounds ($C_{31}\dots C_{45}$), and exact saturation through $s_3(17) = 5$ and $s_4(15) = 7$.
+\end{enumerate}
+
+\begin{remark}[Strict Epistemic Boundaries]
+This work does \emph{not} solve Erd\H{o}s Problem~\#142, does \emph{not} improve unconditional asymptotic upper bounds for integer $r_3(N)$, $r_4(N)$, or $r_k(N)$, and has not been peer reviewed. Conditional halting theorems (such as \code{m03\_multiplicative\_halting\_reduction}) are explicitly tagged \code{REDUCTION\_ONLY} in \code{CLAIMS.md} and \code{LIMITATIONS.md}.
+\end{remark}
+
+\FloatBarrier
+\section{Verification Architecture and Trust Base}
+
+All formal proofs reside in \code{erdos-142-all-order-gowers-nilpotent-extremals} (\code{v1.0.0}) under pinned toolchain \code{leanprover/lean4:v4.36.0} with \emph{zero external dependencies} (zero Mathlib) and strict compiler options \code{autoImplicit = false} and \code{warningAsError = true}. Table~\ref{tab:modules} summarizes the module architecture.
+
+\begin{table}[htbp]
+\centering
+\caption{Zero-Mathlib Lean~4.36.0 module inventory (6{,}344 core lines + Palomar wrapper).}
+\label{tab:modules}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l l r >{\raggedright\arraybackslash}p{6.4cm}@{}}
+\toprule
+Module & Target & Lines & Primary Crown Theorems \\
+\midrule
+\texttt{P3BourgainBohrAndOddPrimeU3.lean} & P3 & 817 & Regular Bohr, $P \ge 2N-1$ $k$-AP, all-odd-$p$ $U^3$ \\
+\texttt{P4QuadraticFactorEquidistributionM03.lean} & P4-M03 & 979 & 0-$\mathbb{C}$ GT equidist., KZ cubic, linear rank reg. \\
+\texttt{P4NilBohrCarryAndHeisenbergM04.lean} & P4-M04 & 1000 & Carry-free $\Delta^3=0$, $\forall s \ge 1$ $\UT_{s+1}(\Z)$ class $=s$ \\
+\texttt{P5SingularitiesS1toS5Deep.lean} & P5 & 1464 & $\forall s$, $U^s < U^{s+1}$; Freiman; PET; $\forall p$, $dM^2$ lock \\
+\texttt{P6HigherOrderDualityOS.lean} & P6 & 473 & $\langle f,\mathcal{D}_s f\rangle = U_s^{2^s}(f)$, $\Z$-projection OS \\
+\texttt{P0NewExtremalsNonAbelianAndShannon.lean} & P0 & 1611 & $c_2(\Z/7\Z)=22$, $F_{21}$, Paley, Cubic, $C_{31..45}$, Sat. \\
+\texttt{Challenge.lean} / \texttt{Solution.lean} & Palomar & 209 & 10 standalone headline statement--proof pairs \\
+\texttt{VerifyAxioms.lean} & Audit & 98 & Verbatim \texttt{\#print axioms} across 68 crowns \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+Every finite computational verification uses pure-kernel reduction (\code{decide +kernel}) backed by proved soundness theorems (\code{paleyNoIS\_sound}, \code{paleyNoISFast\_eq\_paleyNoIS}, \code{hyperNoIS\_sound}, \code{cyclic\_quotient\_packing\_d8}, \code{checkWideRec\_sound}). Across all 10 Lean files:
+\begin{itemize}
+\item Zero occurrences of \code{sorry}, \code{admit}, \code{native\_decide}, \code{bv\_decide}, \code{unsafe}, \code{partial}, or custom \code{axiom} declarations.
+\item Every one of the 68 audited declarations in \code{VerifyAxioms.lean} depends strictly on a subset of \code{[propext, Classical.choice, Quot.sound]} (verbatim output committed in \code{audit\_artifacts/verify\_axioms\_output.txt}).
+\item Independent kernel replay via \code{lake env leanchecker --fresh AllOrderFrontier} and \code{lake env leanchecker --fresh Solution} exits with status~0.
+\item An independent pure-stdlib Python~3 oracle (\code{scripts/verify\_all\_order.py}) enforces an AST self-audit forbidding all floating-point literals and \code{ast.Div} true division, cross-checks all 10 theorem families with adversarial negative controls, and runs a live negative tamper test confirming injected \code{sorry} is immediately caught.
+\end{itemize}
+
+\FloatBarrier
+\section{Phase P3: Bourgain Regularity, Sharp Modular Transfer, and All-Odd-Prime \texorpdfstring{$U^3$}{U3} Integration}
+
+\subsection{Discrete Bourgain Bohr Regularity}
+Following Bourgain~\cite{bourgain1999}, we model a discrete Bohr set $B_P(\Gamma, r) = \{x \in \{0,\dots,P-1\} : \forall \gamma \in \Gamma,\ \| \gamma x \|_P \le r\}$ where $\|u\|_P = \min(u \bmod P,\ P - (u \bmod P))$.
+
+\begin{theorem}[\code{P3::bourgain\_regular\_bohr\_radius\_exists}]
+Let $P, M, B \ge 1$ with $P < B^M$, and let $r_0 \le r_1 \le \dots \le r_M$ be any non-decreasing radius schedule. Then for any frequency list $\Gamma$, there exists $j < M$ such that $|B_P(\Gamma, r_{j+1})| \le B \cdot |B_P(\Gamma, r_j)|$.
+\end{theorem}
+\begin{proof}[Proof outline]
+Because $0 \in B_P(\Gamma, r_0)$ and $|B_P(\Gamma, r_M)| \le P$, telescoping multiplication yields the contradiction $P \ge |B_P(\Gamma, r_M)| \ge B^M |B_P(\Gamma, r_0)| \ge B^M$ if every consecutive ratio strictly exceeded $B$.
+\end{proof}
+
+\subsection{Sharp Separation of All-\texorpdfstring{$k$}{k} No-Wrap Transfer vs.\ Freiman \texorpdfstring{$k$}{k}-Isomorphism}
+A common formalization pitfall conflates the modulus needed to prevent wraparound of $k$-term arithmetic progressions with the modulus needed for Freiman $k$-sumset isomorphism. We separate both thresholds sharply.
+
+\begin{theorem}[All-$k$ No-Wrap Transfer vs.\ Sharp Freiman $k$-Isomorphism]
+\label{thm:nowrap-freiman}
+Let $k \ge 2$ and $N \ge 1$ (\code{P3::all\_k\_modular\_ap\_is\_integer\_ap}, \code{freiman\_k\_isomorphism\_sufficient}, and \code{freiman\_k\_isomorphism\_sharp}).
+\begin{enumerate}
+\item For \emph{every} modulus $P \ge 2N - 1$, every sequence $x : \mathrm{Fin}\,k \to [0, N)$ satisfying $x_{j+1} \equiv x_j + d \pmod P$ for all $j+1 < k$ is an exact integer $k$-AP: there exists $\Delta \in \Z$ with $x_j = x_0 + j\Delta$ for all $j < k$.
+\item Conversely, $P \ge k(N-1)+1$ guarantees exact Freiman $k$-isomorphism ($\sum_{i=1}^k a_i \equiv \sum_{i=1}^k b_i \pmod P \implies \sum a_i = \sum b_i$ on $[0, N)^k$), and this bound is \emph{exact}: at $P = k(N-1)$ (for $N \ge 2$), the constant tuples $(N-1,\dots,N-1)$ and $(0,\dots,0)$ collide mod~$P$ with distinct integer sums.
+\end{enumerate}
+\end{theorem}
+
+\subsection{All-Odd-Prime \texorpdfstring{$U^3$}{U3} Cocycle Symmetry and Exact Quadratic Integration}
+Over $\F_p^n$ for any odd prime $p$, the Green--Tao $U^3$ inverse program~\cite{greentao2008u3} requires integrating an affine derivative $\Delta_h \phi(x) = B(h, x) + c(h)$ back to a global quadratic phase.
+
+\begin{theorem}[All-Odd-Prime $U^3$ Cocycle Symmetry and Quadratic Integration]
+\label{thm:u3-odd-prime}
+Let $p$ be any odd integer ($p \equiv 1 \pmod 2$), $n \in \N$, and $\phi : (\Z/p\Z)^n \to \N$ satisfy (\code{P3::odd\_prime\_u3\_cocycle\_symmetry} and \code{odd\_prime\_exact\_quadratic\_integration})
+\[
+  \phi(x + h) \equiv \phi(x) + B_M(h, x) + c(h) \pmod p \qquad \forall x, h \in (\Z/p\Z)^n,
+\]
+where $B_M(u, v) = \sum_{i,j} M_{ij} u_i v_j$. Then:
+\begin{enumerate}
+\item $B_M$ is symmetric mod~$p$: $B_M(u, v) \equiv B_M(v, u) \pmod p$ for all $u, v$.
+\item With $2^{-1} := (p+1)/2$ and $L(x) := (c(x) - 2^{-1} B_M(x,x)) \bmod p$, we have globally
+\[
+  \phi(x) \equiv \phi(0) + 2^{-1} B_M(x, x) + L(x) \pmod p
+  \quad\text{and}\quad
+  L(x + y) \equiv L(x) + L(y) \pmod p.
+\]
+\end{enumerate}
+\end{theorem}
+
+Module~1 also establishes the exact all-$N$ integer reduction $U_3^8(f) = \sum_{h \in \Z/N\Z} U_2^4(\Delta_h f)$ (\code{exact\_integer\_u3\_eq\_sum\_u2\_deriv}) and the popular-shift extraction bound $T \le 2 U |H_{\mathrm{pop}}|$ (\code{popular\_shift\_density\_extraction}).
+
+\FloatBarrier
+\section{Phase P4: Zero-Complex Quadratic Equidistribution (M03) and Exact All-\texorpdfstring{$s$}{s} Nilpotency of \texorpdfstring{$\UT_{s+1}(\Z)$}{UT(s+1,Z)} (M04)}
+
+\subsection{Zero-Complex Green--Tao Quadratic Equidistribution and Kazhdan--Ziegler Cubic Bias}
+Standard presentations of quadratic-factor equidistribution~\cite{greentao2008u3,greentao2017r4} and cubic bias~\cite{kazhdanziegler2018} expand indicators into complex roots of unity $e_p(\cdot)$. We bypass complex analysis completely via the exact integer level-set collision identity.
+
+\begin{theorem}[Zero-Complex Single- and Multi-Quadratic Equidistribution]
+\label{thm:gt-zero-c}
+Let $G$ be a finite abelian group of order $|G|$ and $Q : G \to \mathrm{Fin}\,p$ (\code{P4M03::collision\_sum\_eq\_shift\_sum}, \code{green\_tao\_quadratic\_equidistribution\_zero\_complex}, and \code{multi\_quadratic\_factor\_equidistribution}).
+\begin{enumerate}
+\item \emph{(Exact shift-collision identity)} $\sum_{c \in \mathrm{Fin}\,p} |Q^{-1}(c)|^2 = \sum_{h \in G} |\{x \in G : Q(x + h) = Q(x)\}|$.
+\item \emph{(Single quadratic factor)} If at most $R$ shifts $h \in G$ have constant derivative $Q(x+h) = Q(x)$ for all $x$, and every other shift satisfies $p|\{x : Q(x+h)=Q(x)\}| \le |G| + (p-1)K$, then
+\[
+  p \sum_{c \in \mathrm{Fin}\,p} |Q^{-1}(c)|^2 \le |G|^2 + (p-1)\bigl(R|G| + |G|K\bigr).
+\]
+\item \emph{(Multi-quadratic factor)} For any family of $M = p \cdot M_{\mathrm{div}}$ linear combinations $\mathrm{comb}_\lambda$ with constant trivial combination $\lambda_0$ and exact orthogonality on unequal fibers, if every non-zero combination satisfies $p \sum_{x,y} \mathbf{1}_{\mathrm{comb}_\lambda(x)=\mathrm{comb}_\lambda(y)} \le |G|^2 + (p-1)K|G|$, then $M \cdot C(Q) \le |G|^2 + (M-1)K|G|$.
+\end{enumerate}
+\end{theorem}
+
+From the same shift-collision identity, \code{kazhdan\_ziegler\_cubic\_bias\_to\_derivative\_identity} proves the exact integer equality
+\[
+  p \sum_{c \in \mathrm{Fin}\,p} |C^{-1}(c)|^2 - |G|^2
+  = \sum_{h \in G} \Bigl(p\,|\{x \in G : C(x+h)=C(x)\}| - |G|\Bigr),
+\]
+and \code{cubic\_trilinear\_third\_diff\_and\_fourth\_vanish} verifies $\Delta_{h_3}\Delta_{h_2}\Delta_{h_1} T(x,x,x) = 6 T(h_1,h_2,h_3)$ and $\Delta^4 = 0$.
+In addition, \code{quadratic\_rank\_regularization\_linear\_cost} proves linear-cost regularization ($\le d_1 + 2 d_2 R$ linear forms, avoiding tower blow-up), \code{adversarial\_vacuous\_unit\_density\_step\_refuted} formally refutes naive density-1 increment steps, and \code{m03\_multiplicative\_halting\_reduction} paired with \code{m03\_reduction\_nonvacuous\_witness} delivers a non-vacuous \code{REDUCTION\_ONLY} halting bridge.
+
+\subsection{Carry-Free Bracket Quadratics and All-\texorpdfstring{$s$}{s} Exact Nilpotency of \texorpdfstring{$\UT_{s+1}(\Z)$}{UT(s+1,Z)}}
+For the bracket-quadratic $\beta(n) = \lfloor a n / M \rfloor \cdot (b n)$, \code{bracket\_quadratic\_carry\_free\_diff2\_zero} and \code{diff3\_zero} prove exact vanishing of $\Delta_{h_2}\Delta_{h_1}\beta$ and $\Delta_{h_3}\Delta_{h_2}\Delta_{h_1}\beta$ on carry-free cubes, while \code{bracket\_carry\_event\_exact\_telescoping\_bound} bounds total carry events across $[n, n+L)$ by $\lfloor a(n+L)/M \rfloor - \lfloor a n / M \rfloor$.
+
+For arbitrary nilpotency step $s \ge 1$, let $\UT_{s+1}(\Z)$ be the group of $(s+1) \times (s+1)$ integer unitriangular matrices with explicit Neumann-series inverse $A^{-1} = \sum_{t=0}^s (-1)^t (A - I)^t$ and lower-central filtration $\mathcal{F}_r = \{A \in \UT_{s+1}(\Z) : A_{ij} = 0 \text{ for } 0 < j - i < r\}$.
+
+\begin{theorem}[All-$s$ Exact Nilpotency Class of $\UT_{s+1}(\Z)$]
+\label{thm:ut-all-s}
+For every integer $s \ge 1$, the following hold (proved in \code{P4M04} as \code{commutator\_inFilt\_add}, \code{ut\_all\_s\_is\_s\_step\_nilpotent}, and \code{ut\_all\_s\_exact\_class\_witness}):
+\begin{enumerate}
+\item If $A \in \mathcal{F}_{r_1}$ and $B \in \mathcal{F}_{r_2}$, then the group commutator $[A, B] = A B A^{-1} B^{-1}$ lies in $\mathcal{F}_{r_1 + r_2}$.
+\item Consequently, for every $g \in \UT_{s+1}(\Z)$ and every $s$-tuple $h_1,\dots,h_s \in \UT_{s+1}(\Z)$, the $(s+1)$-fold left-nested commutator $[\cdots[g, h_1],\dots, h_s]$ equals $I$.
+\item This bound is sharp: the $(s-1)$-fold commutator of adjacent elementary transvections $[\cdots[E_{0,1}, E_{1,2}],\dots, E_{s-1,s}]$ equals $E_{0,s} \neq I$. Thus the nilpotency class of $\UT_{s+1}(\Z)$ is \emph{exactly} $s$ for every $s \ge 1$.
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+\section{Phase P5: Singularities S1--S5 and All-Order Gowers Separation}
+
+\subsection{S4 Crown Jewel: Strict All-Order Separation \texorpdfstring{$U^s < U^{s+1} = 1$}{Us < U(s+1) = 1} for Every \texorpdfstring{$s \ge 1$}{s >= 1}}
+On $\F_2^s$, define the degree-$s$ monomial phase $\phi_s(x) = -1$ if $x = (1,\dots,1)$ and $+1$ otherwise.
+
+\begin{theorem}[All-Order Strict Gowers Separation on $\F_2^s$]
+\label{thm:all-order-gowers}
+For \emph{every} integer $s \ge 0$ (\code{P5::f2\_linear\_dependence\_pigeonhole} and \code{all\_order\_gowers\_strict\_separation}):
+\begin{enumerate}
+\item Every $(s+1)$-tuple of vectors $h_0,\dots,h_s \in \F_2^s$ admits a non-zero mask $I \in \F_2^{s+1} \setminus \{0\}$ with $\bigoplus_{i : I_i = 1} h_i = 0$ (proved via finite pigeonhole from $2^{s+1} > 2^s$).
+\item Pairing each cube vertex $\omega \in \F_2^{s+1}$ with $\omega \oplus I$ yields $\prod_{\omega \in \F_2^{s+1}} \phi_s(x \oplus \omega \cdot h) = +1$ for \emph{every} $x$ and $h$, so normalized $\|\phi_s\|_{U^{s+1}(\F_2^s)} = 1$.
+\item For the standard basis $h_i = e_i$ at $x = 0$, the vertex $(1,\dots,1)$ is visited exactly once, giving cube product $-1$ while every $s$-cube product lies in $\{\pm 1\}$; hence $\|\phi_s\|_{U^s(\F_2^s)} < 1 = \|\phi_s\|_{U^{s+1}(\F_2^s)}$ across all infinitely many orders $s \ge 1$ simultaneously.
+\end{enumerate}
+\end{theorem}
+
+\subsection{S1--S3 and S5 Structural Foundations}
+Module~4 further machine-checks four cross-singularity theorems:
+\begin{itemize}
+\item \textbf{S1 All-Dimension Corner Lift (\code{all\_dim\_corners\_from\_ap\_free}):} For every $d \ge 1$ and $N \ge 1$, if $A \subseteq \Z/N\Z$ is $(d+1)$-AP-free, then $\{(x_1,\dots,x_d) \in (\Z/N\Z)^d : \sum_{j=1}^d j x_j \in A\}$ contains no non-trivial $d$-dimensional corner $\{x, x + t e_1, \dots, x + t e_d\}$ ($t \not\equiv 0 \pmod N$).
+\item \textbf{S2 Exact Freiman Theorem (\code{freiman\_exact\_2n\_minus\_1\_iff\_ap}):} For every strictly increasing integer list $A$ of length $n \ge 2$~\cite{freiman1973}, $|A + A| \ge 2n - 1$, with equality $|A + A| = 2n - 1$ if and only if $A$ is an arithmetic progression.
+\item \textbf{S3 PET Induction Termination (\code{pet\_induction\_well\_founded\_termination}):} Every transition rule strictly decreasing the Weyl degree-multiset measure $(\mathrm{maxDeg}, \mathrm{topCount})$ whenever $\mathrm{maxDeg} \ge 2$ terminates in finitely many steps at $\mathrm{maxDeg} \le 1$~\cite{bergelson1996}.
+\item \textbf{S5 All-$p \ge 2$ $d M^2$ Behrend Curvature Lock (\code{integer\_lp\_convexity\_gap\_all\_p}):} For \emph{every} integer $p \ge 2$ and $0 \le b \le a$,
+\[
+  (a + b)^p + (a - b)^p \ge 2 a^p + p(p-1) a^{p-2} b^2.
+\]
+Consequently, on an $L^p$ sphere in $[0, M]^d$, the maximum $L^p$-shell value $\Theta(d M^p)$ divided by the quadratic convexity gap $\Theta(M^{p-2})$ cancels $M^p$ identically to $\Theta(d M^2)$ for every $p \ge 2$, structurally locking the Behrend exponent at $1/2$. Paired with \code{kelley\_meka\_log\_loss\_accounting\_law} ($\log_2 N \le C L^a L^b \implies \log_2 N \le C L^{a+b}$, locking $\theta_3 = 1/(a+b)$) and \code{dossier\_portal1\_definability\_separation} (contrasting the trivial $f := r$ tautology exploit with exact two-sided doubling pinch under relative error $\varepsilon/D$).
+\end{itemize}
+
+\FloatBarrier
+\section{Phase P6: All-Order Gowers Dual Function and Integer Orthogonal Projection OS}
+
+For $f : \mathrm{Fin}\,N \to \Z$ and any order $s \ge 0$, define the canonical Gowers dual function
+\[
+  (\mathcal{D}_s f)(x) := \sum_{h : \mathrm{Fin}\,s \to \mathrm{Fin}\,N} \prod_{\omega \in \{0,1\}^s \setminus \{0\}} f(x + \omega \cdot h).
+\]
+
+\begin{theorem}[All-Order Gowers Dual Pairing and Integer Orthogonal OS]
+\label{thm:gowers-dual-os}
+For every $N, s \in \N$ and $f, v : \mathrm{Fin}\,N \to \Z$ (\code{P6::gowers\_dual\_pairing\_identity\_all\_s}, \code{exact\_integer\_orthogonal\_projection}, and \code{anti\_uniformity\_decomposition\_halting}):
+\begin{enumerate}
+\item $\langle f, \mathcal{D}_s f \rangle = U_s^{2^s}(f)$ identically, and at $s = 1$ we have $\langle g, \mathcal{D}_1 f \rangle^2 = U_1^2(g)\,U_1^2(f)$.
+\item Setting $D = \|v\|_2^2$, $c = \langle f, v \rangle$, and $r = D f - c v$, we obtain exact division-free orthogonality $\langle r, v \rangle = 0$ and Pythagorean conservation $\|r\|_2^2 + D c^2 = D^2 \|f\|_2^2$.
+\item If an energy sequence $E : \N \to \N$ with $E(0) \le E_0$ drops by at least $\delta > 0$ at every non-uniform step, then there exists $t$ with $t \delta \le E_0$ such that stage~$t$ is $\delta$-uniform.
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+\section{Phase P0: Pure-Kernel Extremal Records}
+
+All finite extremals below are proved in \code{AllOrderFrontier.P0Extremals} via \code{decide +kernel} backed by proved-sound branch-and-bound engines (\code{paleyNoIS\_sound}, \code{paleyNoISFast\_eq\_paleyNoIS}, \code{hyperNoIS\_sound}, \code{cyclic\_quotient\_packing\_d8}).
+
+\subsection{Exact Two-Dimensional Corners \texorpdfstring{$c_2(\Z/7\Z) = 22$}{c2(Z/7Z) = 22}}
+\begin{theorem}[\code{P0::corners\_Z7\_exact\_eq\_22}]
+In the two-dimensional corners setting~\cite{shkredov2006}, the maximum cardinality of a corner-free subset of $\Z/7\Z \times \Z/7\Z$ is \emph{exactly} $c_2(\Z/7\Z) = 22$ (improving our earlier lower bound $\ge 20$ by $+2$).
+\end{theorem}
+\begin{proof}[Verification structure]
+Row bitmasks $[23, 84, 50, 97, 14, 73, 41]$ define a verified maximal 22-point corner-free subset of $\Z/7\Z \times \Z/7\Z$. Conversely, any subset of size $\ge 23$ has a row of size $\ge 4$ by pigeonhole. Under the corner-preserving affine group $(i,j) \mapsto (ai + r_0,\, aj + b) \bmod 7$ ($a \in \{1,\dots,6\}$), every 7-bit row mask of popcount $\ge 4$ maps to one of exactly 5 canonical representatives $[15, 23, 31, 63, 127]$ (\code{corners\_Z7\_wit\_and\_orbits}). Exhaustive row-by-row bitmask B\&B with $O(1)$ bitwise forbidden masks \code{rowForb7} (verified against specification by \code{rowForb7\_matches\_spec}) refutes any completion of size $\ge 23$ across all 5 orbits in 11{,}940 total nodes (\code{corners\_Z7\_rep15\_refuted}, \code{corners\_Z7\_rep23\_refuted}).
+\end{proof}
+
+\subsection{Six New Paley--S\'ark\"ozy Primes (\texorpdfstring{$269\dots 317$}{269..317}) and Cubic-Residue S\'ark\"ozy}
+Using our $O(1)$ head-streaming solver \code{paleyNoISFast} (proved equivalent to \code{paleyNoIS} via \code{paleyNoISFast\_eq\_paleyNoIS}), \code{paley\_exact\_269\_to\_317} extends exact machine-checked $r_{\mathrm{sq}}(\Z/p\Z) = \alpha(P_p)$ past $p = 257$ to all 31 primes $p \equiv 1 \pmod 4 \le 317$:
+\[
+  269 \to 8,\quad 277 \to 8,\quad 281 \to 7,\quad 293 \to 8,\quad 313 \to 8,\quad 317 \to 9.
+\]
+For cubic-residue differences ($x - y \neq z^3 \bmod p$), we prove a complete dichotomy.
+
+\begin{theorem}[Cubic-Residue S\'ark\"ozy Dichotomy]
+\label{thm:cubic-sarkozy}
+The cubic-residue S\'ark\"ozy problem over $\Z/p\Z$ splits sharply by $p \bmod 3$:
+\begin{enumerate}
+\item For \emph{every} prime $p \equiv 2 \pmod 3$, every $y \in \Z/p\Z$ satisfies $(y^{(2p-1)/3})^3 \equiv y \pmod p$, hence $r_{\mathrm{cube}}(\Z/p\Z) = 1$ (\code{fermat\_little\_theorem}, \code{cubic\_sarkozy\_p\_mod3\_eq2\_exact\_one}).
+\item For the first 9 primes $p \equiv 1 \pmod 3$ ($p \le 73$), exact coset-symmetry B\&B (\code{cubic\_sarkozy\_exact\_7\_to\_43}, \code{cubic\_sarkozy\_exact\_61\_to\_73}) certifies
+\[
+  7 \to 3,\; 13 \to 4,\; 19 \to 4,\; 31 \to 6,\; 37 \to 7,\; 43 \to 7,\; 61 \to 8,\; 67 \to 8,\; 73 \to 8.
+\]
+\end{enumerate}
+\end{theorem}
+
+\subsection{Eight New Non-Abelian Groups, Six \texorpdfstring{$D=8$}{D=8} Shannon Records, and Saturation}
+Tables~\ref{tab:nonabelian} and~\ref{tab:shannon} record our machine-checked non-abelian 3-AP extremals (via proved-sound forward-pruning 3-hypergraph B\&B \code{hyperNoIS\_sound}), our 6 new $D=8$ odd-cycle Shannon capacity records~\cite{shannon1956,lovasz1979}, and our exact saturation thresholds. Notably, $F_{21} = C_7 \rtimes C_3$ is the smallest odd-order non-abelian group and achieves the symmetric pair $(r_3^{\mathrm{prog}}, r_3^{\mathrm{eq}}) = (7, 7)$.
+
+\begin{table}[htbp]
+\centering
+\caption{Eight newly certified non-abelian groups $(r_3^{\mathrm{prog}}(G), r_3^{\mathrm{eq}}(G))$ (pure kernel).}
+\label{tab:nonabelian}
+\small
+\begin{tabular}{@{}lccll@{}}
+\toprule
+Group $G$ & $|G|$ & $(r_3^{\mathrm{prog}}, r_3^{\mathrm{eq}})$ & Witness ($r_3^{\mathrm{prog}}$) & Witness ($r_3^{\mathrm{eq}}$) \\
+\midrule
+$D_{12}$ & 12 & $(8, 3)$ & $[0,1,3,4,6,7,9,10]$ & $[1,2,6]$ \\
+$\mathrm{Dic}_3$ & 12 & $(4, 3)$ & $[0,1,3,4]$ & $[0,1,6]$ \\
+$D_{14}$ & 14 & $(6, 4)$ & $[0,1,3,7,8,10]$ & $[1,2,4,7]$ \\
+$D_{16}$ & 16 & $(8, 3)$ & $[0,1,3,4,8,9,11,12]$ & $[0,1,3]$ \\
+$Q_{16}$ & 16 & $(6, 3)$ & $[0,1,3,8,9,11]$ & $[0,1,3]$ \\
+$\mathrm{SD}_{16}$ & 16 & $(6, 3)$ & $[0,1,3,4,8,10]$ & $[0,1,3]$ \\
+$M_{16}$ & 16 & $(8, 4)$ & $[0,1,4,5,8,9,12,13]$ & $[0,1,9,10]$ \\
+$F_{21} = C_7 \rtimes C_3$ & 21 & $(7, 7)$ & $[0,1,3,7,8,10,20]$ & $[0,7,8,9,15,16,19]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Six newly certified $D = 8$ odd-cycle Shannon capacity lower bounds (\code{shannon\_six\_new\_odd\_cycles\_d8}).}
+\label{tab:shannon}
+\small
+\begin{tabular}{@{}crllr@{}}
+\toprule
+Cycle & $M$ & Weights $(c_0, c_1, c_2, c_3)$ & $\alpha(C_n^{\boxtimes 8}) \ge M \cdot n^4$ & Certified $\Theta(C_n) \ge$ \\
+\midrule
+$C_{31}$ & 2{,}875 & $(1, 7, 53, 371)$ & 2{,}655{,}122{,}875 & $15.0664376283$ \\
+$C_{35}$ & 4{,}760 & $(1, 8, 68, 544)$ & 7{,}142{,}975{,}000 & $17.0504125368$ \\
+$C_{39}$ & 7{,}458 & $(1, 9, 85, 765)$ & 17{,}253{,}642{,}978 & $19.0375080897$ \\
+$C_{41}$ & 10{,}455 & $(1, 10, 102, 1023)$ & 29{,}543{,}331{,}255 & $20.3613904960$ \\
+$C_{43}$ & 11{,}180 & $(1, 10, 104, 1040)$ & 38{,}222{,}195{,}180 & $21.0275877128$ \\
+$C_{45}$ & 15{,}221 & $(1, 11, 123, 1359)$ & 62{,}415{,}613{,}125 & $22.3569036480$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Finally, \code{exact\_saturation\_s3\_13\_to\_17} and \code{exact\_saturation\_s4\_13\_to\_15} prove exact progression saturation values
+\[
+  s_3(13) = s_3(14) = s_3(15) = s_3(16) = 4,\qquad
+  s_3(17) = 5,\qquad
+  s_4(13) = s_4(14) = s_4(15) = 7,
+\]
+pinpointing the exact threshold jump $s_3(16) = 4 \to s_3(17) = 5$ with witness $[0, 6, 7, 10, 11]$.
+
+\FloatBarrier
+\section{Reproduction and Open Frontier}
+
+Complete reproduction requires only Lean~4.36.0 and standard-library Python~3:
+\begin{center}
+\code{sha256sum --strict -c CHECKSUMS.sha256}\\
+\code{python3 -I -B scripts/verify\_all\_order.py --with-lean}
+\end{center}
+Closing the asymptotic gap between the $d M^2$ Behrend curvature lock ($\theta_3 \le 1/2$) and Kelley--Meka log-loss accounting ($\theta_3 = 1/(a+b)$), achieving a polylogarithmic or quasipolynomial upper bound for integer $r_4(N)$ (\code{M03}), and resolving Erd\H{o}s Problem~\#142 remain open directions for future work.
+
+\FloatBarrier
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

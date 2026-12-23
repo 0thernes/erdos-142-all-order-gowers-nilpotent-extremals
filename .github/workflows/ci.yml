@@ -1,0 +1,30 @@
+name: Lean 4.36.0 Zero-Mathlib & Zero-Float CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify-all-order-frontier:
+    name: Zero-Float Oracle + Full Lake Build + 68-Decl Axiom Audit + leanchecker --fresh
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & Lean 4.36.0 toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          $HOME/.elan/bin/elan toolchain install "$(cat lean-toolchain)"
+
+      - name: Verify SHA-256 manifest
+        run: |
+          sha256sum --strict -c CHECKSUMS.sha256
+
+      - name: Run AST-audited zero-float oracle + full Lean 4.36.0 verification + leanchecker --fresh + tamper check
+        run: |
+          python3 -I -B scripts/verify_all_order.py --with-lean

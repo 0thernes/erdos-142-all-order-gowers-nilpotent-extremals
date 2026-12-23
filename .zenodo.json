@@ -1,0 +1,24 @@
+{
+  "title": "Erdős Problem #142 — All-Order Gowers Separation, Exact UT_{s+1}(Z) Nilpotency, Zero-Complex Quadratic Equidistribution, and Pure-Kernel Extremals",
+  "upload_type": "software",
+  "description": "Standalone zero-Mathlib Lean 4.36.0 formalization (6 core modules + Palomar Challenge/Solution/VerifyAxioms, zero sorry, zero admit, zero native_decide, leanchecker --fresh exit 0), AST-audited zero-float exact-integer Python oracle, and AMS-LaTeX monograph covering Phases P0 and P3-P6 of the Erdős Problem #142 battlespace. Erdős Problem #142 remains open; this work is unrefereed and AI-assisted under human direction.",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, Washington, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "license": "apache-2.0",
+  "keywords": [
+    "Erdos Problem 142",
+    "Additive Combinatorics",
+    "Gowers Uniformity Norms",
+    "Nilpotent Matrix Groups",
+    "2D Corners",
+    "Shannon Capacity",
+    "Lean 4",
+    "Formal Verification"
+  ],
+  "access_right": "open"
+}

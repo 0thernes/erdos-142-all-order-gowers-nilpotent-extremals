@@ -1,0 +1,113 @@
+'AllOrderFrontier.P3BourgainOddPrimeU3.telescoping_pigeonhole_regular_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AllOrderFrontier.P3BourgainOddPrimeU3.bourgain_regular_bohr_radius_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AllOrderFrontier.P3BourgainOddPrimeU3.freiman_k_isomorphism_sufficient' depends on axioms: [propext, Quot.sound]
+'AllOrderFrontier.P3BourgainOddPrimeU3.freiman_k_isomorphism_sharp' depends on axioms: [propext, Quot.sound]
+'AllOrderFrontier.P3BourgainOddPrimeU3.all_k_modular_ap_is_integer_ap' depends on axioms: [propext, Quot.sound]
+'AllOrderFrontier.P3BourgainOddPrimeU3.odd_prime_u3_cocycle_symmetry' depends on axioms: [propext, Quot.sound]
+'AllOrderFrontier.P3BourgainOddPrimeU3.odd_prime_exact_quadratic_integration' depends on axioms: [propext, Quot.sound]
+'AllOrderFrontier.P3BourgainOddPrimeU3.exact_integer_u3_eq_sum_u2_deriv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AllOrderFrontier.P3BourgainOddPrimeU3.popular_shift_density_extraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AllOrderFrontier.P4QuadraticEquidistributionM03.exact_scaled_variance_identity' depends on axioms: [propext,
+ Quot.sound]
+'AllOrderFrontier.P4QuadraticEquidistributionM03.collision_sum_eq_shift_sum' depends on axioms: [propext, Quot.sound]
+'AllOrderFrontier.P4QuadraticEquidistributionM03.green_tao_quadratic_equidistribution_zero_complex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AllOrderFrontier.P4QuadraticEquidistributionM03.multi_quadratic_factor_equidistribution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AllOrderFrontier.P4QuadraticEquidistributionM03.kazhdan_ziegler_cubic_bias_to_derivative_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AllOrderFrontier.P4QuadraticEquidistributionM03.cubic_trilinear_third_diff_and_fourth_vanish' depends on axioms: [propext,
+ Quot.sound]
+'AllOrderFrontier.P4QuadraticEquidistributionM03.quadratic_rank_regularization_linear_cost' depends on axioms: [propext,
+ Quot.sound]
+'AllOrderFrontier.P4QuadraticEquidistributionM03.adversarial_vacuous_unit_density_step_refuted' depends on axioms: [propext,
+ Quot.sound]
+'AllOrderFrontier.P4QuadraticEquidistributionM03.m03_multiplicative_halting_reduction' depends on axioms: [propext,
+ Quot.sound]
+'AllOrderFrontier.P4QuadraticEquidistributionM03.m03_reduction_nonvacuous_witness' depends on axioms: [propext,
+ Quot.sound]
+'AllOrderFrontier.P4NilBohrAndAllSNilpotent.bracket_quadratic_carry_free_diff2_zero' depends on axioms: [propext,
+ Quot.sound]
+'AllOrderFrontier.P4NilBohrAndAllSNilpotent.bracket_quadratic_carry_free_diff3_zero' depends on axioms: [propext,
+ Quot.sound]
+'AllOrderFrontier.P4NilBohrAndAllSNilpotent.bracket_carry_event_exact_telescoping_bound' depends on axioms: [propext,
+ Quot.sound]
+'AllOrderFrontier.P4NilBohrAndAllSNilpotent.matMul_matInvUT_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AllOrderFrontier.P4NilBohrAndAllSNilpotent.matMul_matInvUT_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AllOrderFrontier.P4NilBohrAndAllSNilpotent.commutator_inFilt_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AllOrderFrontier.P4NilBohrAndAllSNilpotent.ut_all_s_is_s_step_nilpotent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AllOrderFrontier.P4NilBohrAndAllSNilpotent.elemTransv_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllOrderFrontier.P4NilBohrAndAllSNilpotent.ut_all_s_exact_class_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AllOrderFrontier.P5SingularitiesDeep.f2_linear_dependence_pigeonhole' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AllOrderFrontier.P5SingularitiesDeep.all_order_gowers_strict_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AllOrderFrontier.P5SingularitiesDeep.all_dim_corners_from_ap_free' depends on axioms: [propext, Quot.sound]
+'AllOrderFrontier.P5SingularitiesDeep.freiman_exact_2n_minus_1_iff_ap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AllOrderFrontier.P5SingularitiesDeep.pet_induction_well_founded_termination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AllOrderFrontier.P5SingularitiesDeep.integer_lp_convexity_gap_all_p' depends on axioms: [propext, Quot.sound]
+'AllOrderFrontier.P5SingularitiesDeep.kelley_meka_log_loss_accounting_law' depends on axioms: [propext]
+'AllOrderFrontier.P5SingularitiesDeep.dossier_portal1_definability_separation' depends on axioms: [propext]
+'AllOrderFrontier.P6HigherOrderDualityOS.int_cauchy_schwarz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllOrderFrontier.P6HigherOrderDualityOS.gowers_dual_pairing_identity_all_s' depends on axioms: [propext, Quot.sound]
+'AllOrderFrontier.P6HigherOrderDualityOS.gowers_dual_order1_pairing_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AllOrderFrontier.P6HigherOrderDualityOS.exact_integer_orthogonal_projection' depends on axioms: [propext, Quot.sound]
+'AllOrderFrontier.P6HigherOrderDualityOS.anti_uniformity_decomposition_halting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AllOrderFrontier.P0Extremals.paleyNoIS_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllOrderFrontier.P0Extremals.paleyNoISFast_eq_paleyNoIS' depends on axioms: [propext, Quot.sound]
+'AllOrderFrontier.P0Extremals.paley_exact_269_to_317' depends on axioms: [propext]
+'AllOrderFrontier.P0Extremals.fermat_little_theorem' depends on axioms: [propext, Quot.sound]
+'AllOrderFrontier.P0Extremals.cubic_sarkozy_p_mod3_eq2_exact_one' depends on axioms: [propext, Quot.sound]
+'AllOrderFrontier.P0Extremals.cubic_sarkozy_exact_7_to_43' depends on axioms: [propext]
+'AllOrderFrontier.P0Extremals.cubic_sarkozy_exact_61_to_73' depends on axioms: [propext]
+'AllOrderFrontier.P0Extremals.hyperNoIS_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllOrderFrontier.P0Extremals.nonabelian_exact_D12_Dic3_D14' depends on axioms: [propext]
+'AllOrderFrontier.P0Extremals.nonabelian_exact_order16_quartet' depends on axioms: [propext]
+'AllOrderFrontier.P0Extremals.nonabelian_exact_F21' depends on axioms: [propext]
+'AllOrderFrontier.P0Extremals.rowForb7_matches_spec' depends on axioms: [propext]
+'AllOrderFrontier.P0Extremals.corners_Z7_exact_eq_22' depends on axioms: [propext]
+'AllOrderFrontier.P0Extremals.cyclic_quotient_packing_d8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllOrderFrontier.P0Extremals.shannon_six_new_odd_cycles_d8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllOrderFrontier.P0Extremals.exact_saturation_s3_13_to_17' depends on axioms: [propext]
+'AllOrderFrontier.P0Extremals.exact_saturation_s4_13_to_15' depends on axioms: [propext]
+'PalomarAllOrder.solution_p3_allk_nowrap_and_freiman' depends on axioms: [propext, Quot.sound]
+'PalomarAllOrder.solution_p3_alloddprime_u3_integration' depends on axioms: [propext, Quot.sound]
+'PalomarAllOrder.solution_p4_greentao_and_rank_reg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalomarAllOrder.solution_p4_alls_ut_exact_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalomarAllOrder.solution_p5_allorder_gowers_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalomarAllOrder.solution_p5_freiman_pet_behrend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalomarAllOrder.solution_p6_gowers_dual_os' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PalomarAllOrder.solution_p0_corners_z7_22' depends on axioms: [propext]
+'PalomarAllOrder.solution_p0_paley_and_cubic' depends on axioms: [propext, Quot.sound]
+'PalomarAllOrder.solution_p0_nonabelian_shannon_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
